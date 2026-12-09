@@ -6,16 +6,24 @@ print('Winning rules of the game ROCK PAPER SCISSORS are:\n'
       + "Rock vs Scissors -> Rock wins \n"
       + "Paper vs Scissors -> Scissors wins \n")
 
+user_score = 0
+comp_score = 0
+ties = 0
+
 while True:
 
     print("Enter your choice \n 1 - Rock \n 2 - Paper \n 3 - Scissors \n")
 
-    # Take the input from user
-    choice = int(input("Enter your choice: "))
-
-    # Looping until user enters valid input
-    while choice > 3 or choice < 1:
-        choice = int(input('Enter a valid choice please ☺: '))
+    # Take input safely so non-numeric text doesn't crash the game
+    while True:
+        try:
+            choice = int(input("Enter your choice: "))
+            if 1 <= choice <= 3:
+                break
+            else:
+                print("Please enter a number between 1 and 3.")
+        except ValueError:
+            print("Invalid input! Please enter a valid number (1, 2, or 3).")
 
     # Initialize value of choice_name variable corresponding to the choice value
     if choice == 1:
@@ -53,13 +61,18 @@ while True:
     elif (choice == 2 and comp_choice == 3) or (comp_choice == 2 and choice == 3):
         result = 'Scissors'
 
-    # Print the result
+    # Print the result and update scores
     if result == "DRAW":
         print("<== It's a tie! ==>")
+        ties += 1
     elif result == choice_name:
         print("<== User wins! ==>")
+        user_score += 1
     else:
         print("<== Computer wins! ==>")
+        comp_score += 1
+
+    print(f"Current Score -> You: {user_score} | Computer: {comp_score} | Ties: {ties}\n")
 
     # Ask if the user wants to play again
     print("Do you want to play again? (Y/N)")
@@ -67,5 +80,6 @@ while True:
     if ans == 'n':
         break
 
-# After coming out of the while loop, print thanks for playing
+# After coming out of the while loop, print final scores and thanks
+print(f"\nFinal Score -> You: {user_score} | Computer: {comp_score} | Ties: {ties}")
 print("Thanks for playing!")
